@@ -6,7 +6,7 @@
   --font-display: 'Baloo 2', 'Trebuchet MS', sans-serif;
   --font-body: 'Lora', Georgia, serif;
 }
-/* dark mode loweky dapat default nato*/
+/* dark mode loweky dapat default nato edit:nalimutan ko mag lagay ng dark mode toggle
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1d1409;  --surface: #2a1d0e;  --ink: #fbeedb;  --muted: #d1b998;
@@ -14,6 +14,7 @@
     --shadow: 0 8px 24px rgba(0, 0, 0, .35);
   }
 }
+*/
 
 * { box-sizing: border-box; }
 html {
@@ -48,12 +49,14 @@ h2.t { margin: 0 0 20px; font-size: clamp(1.9rem, 4vw, 2.4rem); font-weight: 800
 .info, .contact, .prod, .map { box-shadow: var(--shadow); }
 .info, .contact, .prod { background: var(--surface); }
 
+/* definitley the header  */
 header, footer { background: linear-gradient(90deg, #d98a3d, #ff9a2e); color: #fff; }
 header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; box-shadow: 0 2px 12px rgba(120, 60, 0, .25); }
 header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 68px; }
 footer { padding: 22px 0; font-weight: 700; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 36px; }
 
+/* header? */
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
 .mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff; font-size: 1.5rem; }
 nav { display: flex; gap: 6px; }
@@ -72,12 +75,11 @@ nav a:hover { background: rgba(255, 255, 255, .38); }
 
 .heroimg, .heroimg-photo { width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; box-shadow: var(--shadow); }
 .heroimg-photo { display: block; object-fit: cover; }
-.heroimg {
-  display: grid; place-items: center; border: 3px dashed var(--deep); text-align: center;
-  background:
-    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--line) 50%, transparent calc(50% + 1.5px)),
-    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--line) 50%, transparent calc(50% + 1.5px)),
-    var(--peach);
+.heroimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
 }
 .heroimg span { padding: 10px 22px; border-radius: 999px; background: var(--surface); color: var(--deep); font-size: 1.3rem; font-weight: 700; }
 .heroimg small { display: block; color: var(--muted); font: .8rem var(--font-body); }
@@ -148,11 +150,19 @@ body:has(#f-sour:checked) .prod:not([data-f="sour"]) { display: none; }
 .crest span { display: block; font-size: 3rem; }
 
 .gallery { padding-top: 0; }
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
 .photos { gap: 20px; }
 .photo { display: flex; align-items: flex-end; aspect-ratio: 4 / 3; padding: 16px; border-radius: var(--radius); background: repeating-linear-gradient(90deg, #d8b17a 0 34px, #fff6dc 34px 38px); color: #2b1a08; font-weight: 700; box-shadow: var(--shadow); }
 .photo.box { background: repeating-linear-gradient(0deg, #c9a06a 0 40px, #b98a52 40px 44px); }
 .photo span { padding: 6px 14px; border-radius: 999px; background: rgba(255, 246, 220, .92); }
 .lead { max-width: 62ch; margin: 28px auto 0; text-align: center; text-wrap: pretty; }
+
 
 /* contact me section */
 .contact { gap: 40px; padding: clamp(22px, 4vw, 36px); }
